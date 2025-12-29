@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warsztat Samochodowy - Profesjonalne Naprawy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Phone Section */
+        .contact-banner {
+            background: #f8f9fa;
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 3px solid #1e3c72;
+        }
+
+        .phone-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 2rem;
+            color: #1e3c72;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 1rem 2rem;
+            background: white;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .phone-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            background: #1e3c72;
+            color: white;
+        }
+
+        .phone-icon {
+            font-size: 2rem;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .services h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1e3c72;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .services h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: #2a5298;
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-left: 4px solid #1e3c72;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .service-card h3 {
+            color: #1e3c72;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .service-card ul li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #2a5298;
+            font-weight: bold;
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 4rem 0;
+            background: #f8f9fa;
+        }
+
+        .map-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1e3c72;
+            margin-bottom: 2rem;
+        }
+
+        .map-container {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            height: 450px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-info {
+            margin-bottom: 1rem;
+        }
+
+        .footer-info p {
+            margin: 0.5rem 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            .phone-link {
+                font-size: 1.5rem;
+                padding: 0.8rem 1.5rem;
+            }
+
+            .services h2,
+            .map-section h2 {
+                font-size: 2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .map-container {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            .phone-link {
+                font-size: 1.3rem;
+                padding: 0.6rem 1rem;
+            }
+
+            .services,
+            .map-section {
+                padding: 2rem 0;
+            }
+
+            .service-card {
+                padding: 1.5rem;
+            }
+
+            .floating-phone {
+                padding: 0.8rem 1rem;
+                font-size: 0.9rem;
+                bottom: 15px;
+                right: 15px;
+            }
+
+            .floating-phone .phone-icon {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Floating Phone Button */
+        .floating-phone {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(30, 60, 114, 0.4);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .floating-phone:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 30px rgba(30, 60, 114, 0.6);
+        }
+
+        .floating-phone .phone-icon {
+            font-size: 1.5rem;
+            animation: ring 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 4px 20px rgba(30, 60, 114, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 30px rgba(30, 60, 114, 0.6);
+            }
+        }
+
+        @keyframes ring {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            10%, 20% {
+                transform: rotate(-15deg);
+            }
+            15%, 25% {
+                transform: rotate(15deg);
+            }
+            30% {
+                transform: rotate(0deg);
+            }
+        }
+
+        /* About Section */
+        .about {
+            padding: 3rem 0;
+            background: white;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 2rem;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>🚗 Warsztat Samochodowy AUTO-SERWIS</h1>
+            <p>Profesjonalne naprawy i obsługa pojazdów</p>
+        </div>
+    </header>
+
+    <!-- Contact Banner -->
+    <section class="contact-banner">
+        <div class="container">
+            <p style="margin-bottom: 1rem; font-size: 1.2rem; color: #555;">Zadzwoń do nas:</p>
+            <a href="tel:+48123456789" class="phone-link">
+                <span class="phone-icon">📞</span>
+                <span>+48 123 456 789</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <h2>O Naszym Warsztacie</h2>
+            <p>
+                Jesteśmy profesjonalnym warsztatem samochodowym z wieloletnim doświadczeniem. 
+                Specjalizujemy się w kompleksowej obsłudze i naprawie pojazdów wszystkich marek. 
+                Nasz zespół wykwalifikowanych mechaników gwarantuje najwyższą jakość usług i 
+                indywidualne podejście do każdego klienta. Zapraszamy!
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <h2>Nasze Usługi</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>🔧 Mechanika Pojazdowa</h3>
+                    <ul>
+                        <li>Naprawa silników</li>
+                        <li>Wymiana rozrządu</li>
+                        <li>Naprawa skrzyni biegów</li>
+                        <li>Wymiana sprzęgła</li>
+                        <li>Diagnostyka komputerowa</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h3>🛞 Układ Hamulcowy i Zawieszenie</h3>
+                    <ul>
+                        <li>Wymiana klocków i tarcz</li>
+                        <li>Naprawa zawieszenia</li>
+                        <li>Wymiana amortyzatorów</li>
+                        <li>Geometria kół</li>
+                        <li>Wymiana łożysk</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h3>🔋 Elektrika i Klimatyzacja</h3>
+                    <ul>
+                        <li>Naprawa instalacji elektrycznej</li>
+                        <li>Wymiana alternatora i rozrusznika</li>
+                        <li>Serwis klimatyzacji</li>
+                        <li>Odgrzybianie klimatyzacji</li>
+                        <li>Diagnostyka elektroniki</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h3>🛢️ Obsługa i Przeglądy</h3>
+                    <ul>
+                        <li>Wymiana oleju i filtrów</li>
+                        <li>Przeglądy okresowe</li>
+                        <li>Przygotowanie do badań technicznych</li>
+                        <li>Wymiana płynów eksploatacyjnych</li>
+                        <li>Kompleksowa diagnostyka</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h3>⚙️ Układy Wydechowe</h3>
+                    <ul>
+                        <li>Wymiana tłumików</li>
+                        <li>Naprawa układu wydechowego</li>
+                        <li>Wymiana katalizatorów</li>
+                        <li>Regeneracja filtrów DPF</li>
+                        <li>Spawanie układów wydechowych</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h3>🔍 Diagnostyka i Doradztwo</h3>
+                    <ul>
+                        <li>Komputerowa diagnostyka usterek</li>
+                        <li>Kasowanie błędów</li>
+                        <li>Ocena stanu technicznego</li>
+                        <li>Doradztwo techniczne</li>
+                        <li>Wycena napraw</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <h2>📍 Gdzie Nas Znajdziesz</h2>
+            <div class="map-container">
+                <!-- Zamień poniższy link na prawdziwy adres warsztatu -->
+                <!-- Wejdź na Google Maps, wyszukaj swoją lokalizację, kliknij "Udostępnij" -> "Osadź mapę" -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2443.6097!2d21.0122287!3d52.2296756!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471ecc669a869f01%3A0x72f0be2a88ead3fc!2sPalace%20of%20Culture%20and%20Science!5e0!3m2!1sen!2spl!4v1234567890" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Phone Button -->
+    <a href="tel:+48123456789" class="floating-phone">
+        <span class="phone-icon">📞</span>
+        <span>+48 123 456 789</span>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-info">
+                <p><strong>Warsztat Samochodowy AUTO-SERWIS</strong></p>
+                <p>ul. Przykładowa 123, 00-001 Warszawa</p>
+                <p>Tel: <a href="tel:+48123456789" style="color: white; text-decoration: none;">+48 123 456 789</a></p>
+                <p>Email: kontakt@auto-serwis.pl</p>
+            </div>
+            <p style="margin-top: 1rem; opacity: 0.8;">&copy; 2025 AUTO-SERWIS. Wszelkie prawa zastrzeżone.</p>
+        </div>
+    </footer>
+</body>
+</html>
